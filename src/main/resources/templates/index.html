@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RET'Z MART India's Biggest Online Store. Shop Electronics, Fashion, Furniture, Appliances, Grocery, Beauty, and more with instant deals and easy returns.">
+    <title>RET'Z MART India's Biggest Online Store</title>
+    <link rel="stylesheet" href="/css/project.css">
+    <script src="/js/project.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <div class="logo-group" onclick="router.go('#home')">
+            <div class="logo">RET<span class="apostrophe">'</span>Z MART</div>
+            <span class="sub-logo">Explore Plus <i data-lucide="sparkles" class="logo-spark"></i></span>
+        </div>
+
+        <div class="search-container">
+            <div class="search-bar">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search for products, brands and more..." autocomplete="off">
+                <button id="searchClearBtn" class="search-clear-btn" aria-label="Clear search" style="display:none;">&times;</button>
+                <button class="search-btn" onclick="app.executeSearch()">Search</button>
+            </div>
+
+            <div class="search-suggestions" id="searchSuggestions"></div>
+        </div>
+
+        <div class="nav-actions">
+
+            <div class="auth-btn-container" id="authBtnContainer">
+                <button class="nav-btn login-btn" onclick="auth.showModal()">Login</button>
+            </div>
+
+            <button class="nav-link-btn" onclick="router.go('#orders')" title="My Orders">
+                <i data-lucide="package"></i>
+                <span>Orders</span>
+            </button>
+
+            <button class="nav-link-btn" onclick="wishlist.togglePanel()" title="Wishlist">
+                <div class="badge-wrapper">
+                    <i data-lucide="heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </div>
+                <span>Wishlist</span>
+            </button>
+
+            <button class="nav-link-btn cart-btn" onclick="cart.toggleSidebar()" title="Cart">
+                <div class="badge-wrapper">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="badge badge-accent" id="cartCount">0</span>
+                </div>
+                <span>Cart</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="cat-bar">
+    <div class="cat-inner" id="categoryBarContainer">
+
+    </div>
+</div>
+
+<main class="main-content">
+
+
+    <div class="page" id="homePage">
+
+
+        <div class="banner-wrap">
+            <div class="banner-main" id="bannerMain">
+                <div class="banner-slides" id="bannerSlides">
+                    <div class="banner-slide slide-1">
+                        <div class="banner-text">
+                            <span class="banner-badge">Limited Time Offer</span>
+                            <h2>Big Season<br>Super Sale</h2>
+                            <p>Get up to 80% off on top brands in electronics & fashion.</p>
+                            <button class="banner-cta" onclick="router.go('#category/electronics')">Shop Now <i data-lucide="arrow-right"></i></button>
+                        </div>
+                        <div class="banner-graphic">
+                            <div class="gradient-sphere gp-1"></div>
+                            <div class="graphic-icon">📱</div>
+                        </div>
+                    </div>
+
+                    <div class="banner-slide slide-2">
+                        <div class="banner-text">
+                            <span class="banner-badge">Trending Now</span>
+                            <h2>Fashion<br>Fiesta 2026</h2>
+                            <p>Revamp your wardrobe with premium styles and styles that speak.</p>
+                            <button class="banner-cta" onclick="router.go('#category/fashion')">Explore Styles <i data-lucide="arrow-right"></i></button>
+                        </div>
+                        <div class="banner-graphic">
+                            <div class="gradient-sphere gp-2"></div>
+                            <div class="graphic-icon">👗</div>
+                        </div>
+                    </div>
+
+                    <div class="banner-slide slide-3">
+                        <div class="banner-text">
+                            <span class="banner-badge">Home Upgrade</span>
+                            <h2>Premium Living<br>& Furniture</h2>
+                            <p>Modern luxury furniture and smart home items up to 45% off.</p>
+                            <button class="banner-cta" onclick="router.go('#category/furniture')">Discover More <i data-lucide="arrow-right"></i></button>
+                        </div>
+                        <div class="banner-graphic">
+                            <div class="gradient-sphere gp-3"></div>
+                            <div class="graphic-icon">🛋️</div>
+                        </div>
+                    </div>
+
+                    <div class="banner-slide slide-4">
+                        <div class="banner-text">
+                            <span class="banner-badge">New Launch</span>
+                            <h2>Smart Fitness<br>& Sports Gear</h2>
+                            <p>Gear up with professional gym accessories & wear at factory rates.</p>
+                            <button class="banner-cta" onclick="router.go('#category/sports')">Get Fit <i data-lucide="arrow-right"></i></button>
+                        </div>
+                        <div class="banner-graphic">
+                            <div class="gradient-sphere gp-4"></div>
+                            <div class="graphic-icon">⚽</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="banner-arrow left" onclick="homeController.slidePrev()" aria-label="Previous Slide">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <button class="banner-arrow right" onclick="homeController.slideNext()" aria-label="Next Slide">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+                <div class="banner-dots" id="bannerDots">
+                    <div class="dot active" onclick="homeController.goToSlide(0)"></div>
+                    <div class="dot" onclick="homeController.goToSlide(1)"></div>
+                    <div class="dot" onclick="homeController.goToSlide(2)"></div>
+                    <div class="dot" onclick="homeController.goToSlide(3)"></div>
+                </div>
+            </div>
+
+            <div class="banner-side">
+                <div class="side-card side-card-1" onclick="app.showPromoToast('HDFC Card Discount', '10% instant discount applied to your future payments!')">
+                    <div class="side-card-content">
+                        <h3>Bank Offer</h3>
+                        <p>10% Instant Off on HDFC Credit Cards</p>
+                    </div>
+                    <div class="side-icon-wrapper"><i data-lucide="credit-card"></i></div>
+                </div>
+
+                <div class="side-card side-card-2" onclick="app.showPromoToast('Free Shipping', 'Free shipping will be auto-applied at checkout for orders above ₹499!')">
+                    <div class="side-card-content">
+                        <h3>Free Delivery</h3>
+                        <p>Free express delivery on orders over ₹499</p>
+                    </div>
+                    <div class="side-icon-wrapper"><i data-lucide="truck"></i></div>
+                </div>
+
+                <div class="side-card side-card-3" onclick="app.showPromoToast('Gift Wrap Service', 'Choose gift wrapping at checkout to make your present extra special!')">
+                    <div class="side-card-content">
+                        <h3>Gift Wrap</h3>
+                        <p>Add a personalized message and wrap</p>
+                    </div>
+                    <div class="side-icon-wrapper"><i data-lucide="gift"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="header-left">
+                    <h2>⚡ Deals of the Day</h2>
+                    <div class="countdown-timer">
+                        <span>Ends in</span>
+                        <span class="timer-digits" id="countdownTimer">00:00:00</span>
+                    </div>
+                </div>
+                <button class="view-all-btn" onclick="router.go('#category/electronics')">View All</button>
+            </div>
+            <div class="deals-carousel-wrapper">
+                <div class="deals-row" id="dealsContainer">
+
+                </div>
+            </div>
+        </section>
+        <!-- OFFERS STRIP -->
+        <section class="offers-strip">
+            <div class="offer-card">
+                <div class="offer-icon"><i data-lucide="shield-check"></i></div>
+                <div class="offer-text">
+                    <h4>Best Prices</h4>
+                    <p>Guaranteed lowest market prices</p>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon"><i data-lucide="refresh-cw"></i></div>
+                <div class="offer-text">
+                    <h4>7-Day Returns</h4>
+                    <p>100% money back guarantee</p>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon"><i data-lucide="lock"></i></div>
+                <div class="offer-text">
+                    <h4>Secure Payments</h4>
+                    <p>PCI-DSS compliant gateways</p>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon"><i data-lucide="zap"></i></div>
+                <div class="offer-text">
+                    <h4>Express Shipping</h4>
+                    <p>Orders ship within 24 hours</p>
+                </div>
+            </div>
+        </section>
+        <!-- HIGHLIGHT STRIP -->
+        <section class="highlight-strip">
+            <div class="highlight-card hlc-1" onclick="router.go('#category/electronics')">
+                <div class="hl-content">
+                    <span class="hl-tag">New In</span>
+                    <h3>Latest Gadgets</h3>
+                    <p>Laptops, Phones & Audio Essentials</p>
+                    <span class="hl-link">Explore Now <i data-lucide="arrow-right"></i></span>
+                </div>
+                <div class="hl-graphic">💻</div>
+            </div>
+
+            <div class="highlight-card hlc-2" onclick="router.go('#category/fashion')">
+                <div class="hl-content">
+                    <span class="hl-tag">Must Haves</span>
+                    <h3>Trending Fashion</h3>
+                    <p>Chic Summer Outfits & Shoes</p>
+                    <span class="hl-link">Explore Now <i data-lucide="arrow-right"></i></span>
+                </div>
+                <div class="hl-graphic">👗</div>
+            </div>
+
+            <div class="highlight-card hlc-3" onclick="router.go('#category/grocery')">
+                <div class="hl-content">
+                    <span class="hl-tag">Daily Fresh</span>
+                    <h3>Pantry Essentials</h3>
+                    <p>Lowest rates on organic supplies</p>
+                    <span class="hl-link">Explore Now <i data-lucide="arrow-right"></i></span>
+                </div>
+                <div class="hl-graphic">🥗</div>
+            </div>
+        </section>
+        <!-- HOME PRODUCT GRID (TOP PICKS) -->
+        <section class="section">
+            <div class="section-header">
+                <h2>🔥 Top Picks For You</h2>
+                <button class="view-all-btn" onclick="router.go('#category/all')">Explore All</button>
+            </div>
+            <div class="product-grid" id="homeProductGrid">
+                <!-- Filled dynamically in app.js -->
+            </div>
+        </section>
+    </div>
+    <!-- ══════════════ CATEGORY PAGE ══════════════ -->
+    <div class="page" id="categoryPage">
+        <div class="cat-page-header">
+            <div class="cat-header-inner">
+                <div class="cat-breadcrumb">
+                    <span onclick="router.go('#home')">Home</span>
+                    <i data-lucide="chevron-right" class="breadcrumb-sep"></i>
+                    <span id="catPageBreadcrumb" class="current">Electronics</span>
+                </div>
+                <h1 id="catPageTitle">Electronics Store</h1>
+                <p id="catPageSubtitle">Top electronic gadgets and smart items, handpicked for you.</p>
+            </div>
+        </div>
+
+        <div class="cat-page-body">
+            <!-- Sidebar Filters -->
+            <aside class="filter-sidebar">
+                <div class="filter-card">
+                    <div class="filter-title">
+                        <h4>Filters</h4>
+                        <button class="clear-filters-btn" onclick="categoryController.clearFilters()">Clear All</button>
+                    </div>
+                </div>
+
+                <div class="filter-card">
+                    <h4>Price Range</h4>
+                    <div class="price-filter-container">
+                        <input type="range" min="0" max="150000" step="500" value="150000" id="priceFilter" oninput="categoryController.updatePriceLabel(this.value)">
+                        <div class="price-labels">
+                            <span>₹0</span>
+                            <span id="priceMaxLabel">₹1,50,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-card">
+                    <h4>Customer Rating</h4>
+                    <div class="filter-checkbox-group">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" id="rate4Star" onchange="categoryController.applyFilters()">
+                            <span>4★ & above</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" id="rate3Star" onchange="categoryController.applyFilters()">
+                            <span>3★ & above</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-card">
+                    <h4>Discount Offers</h4>
+                    <div class="filter-checkbox-group">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" id="disc30" onchange="categoryController.applyFilters()">
+                            <span>30% off or more</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" id="disc50" onchange="categoryController.applyFilters()">
+                            <span>50% off or more</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-card">
+                    <h4>Availability</h4>
+                    <div class="filter-checkbox-group">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" id="filterNewOnly" onchange="categoryController.applyFilters()">
+                            <span>New Arrivals Only</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Products area -->
+            <div class="cat-products-wrap">
+                <div class="cat-toolbar">
+                    <div class="result-count" id="resultCount">Showing 0 products</div>
+
+                    <div class="toolbar-right">
+                        <label for="sortSelect">Sort By:</label>
+                        <select class="sort-select" id="sortSelect" onchange="categoryController.applyFilters()">
+                            <option value="relevance">Relevance</option>
+                            <option value="low-to-high">Price: Low to High</option>
+                            <option value="high-to-low">Price: High to Low</option>
+                            <option value="rating">Top Rated</option>
+                            <option value="discount">Biggest Discount</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="cat-grid" id="catGrid">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-products-state" id="emptyProductsState" style="display: none;">
+                    <div class="empty-state-icon"><i data-lucide="frown"></i></div>
+                    <h3>No products found</h3>
+                    <p>Try tweaking your filters, price range, or search keyword.</p>
+                    <button class="reset-filters-btn" onclick="categoryController.clearFilters(true)">Reset All Filters</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ══════════════ MY ORDERS PAGE ══════════════ -->
+    <div class="page" id="ordersPage">
+        <div class="orders-header-wrap">
+            <div class="orders-header-inner">
+                <div class="orders-breadcrumb">
+                    <span onclick="router.go('#home')">Home</span>
+                    <i data-lucide="chevron-right" class="breadcrumb-sep"></i>
+                    <span class="current">My Orders</span>
+                </div>
+                <h1>My Purchase History</h1>
+                <p>Track delivery, review past purchases, or download invoices.</p>
+            </div>
+        </div>
+
+        <div class="orders-body-inner">
+            <div class="orders-list-container" id="ordersListContainer">
+            </div>
+        </div>
+    </div>
+</main>
+<!-- ─── CART SIDEBAR (DRAWER) ─── -->
+<div class="cart-overlay" id="cartOverlay" onclick="cart.toggleSidebar()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <div class="cart-header-title">
+            <i data-lucide="shopping-bag"></i>
+            <h3>My Cart (<span id="cartItemCount">0</span> items)</h3>
+        </div>
+        <button class="close-btn" onclick="cart.toggleSidebar()">&times;</button>
+    </div>
+
+    <div class="cart-items-container" id="cartItemsContainer">
+        <!-- Dynamic list of items or empty state -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="promo-code-box">
+            <input type="text" id="promoInput" placeholder="Enter coupon code (e.g., WELCOME10)">
+            <button onclick="cart.applyPromoCode()">Apply</button>
+        </div>
+        <div class="promo-discount-alert" id="promoDiscountAlert"></div>
+
+        <div class="price-details-card">
+            <div class="price-row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">₹0</span>
+            </div>
+            <div class="price-row" id="cartDiscountRow" style="display:none;">
+                <span>Coupon Discount</span>
+                <span id="cartDiscount" class="text-green">-₹0</span>
+            </div>
+            <div class="price-row">
+                <span>Delivery Charges</span>
+                <span id="cartShipping">₹0</span>
+            </div>
+            <div class="price-row total-row">
+                <span>Total Amount</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+        </div>
+        <button class="checkout-btn" onclick="checkout.startFlow()">Proceed to Checkout <i data-lucide="credit-card"></i></button>
+    </div>
+</div>
+<!-- ─── WISHLIST PANEL (DRAWER) ─── -->
+<div class="wishlist-overlay" id="wishlistOverlay" onclick="wishlist.togglePanel()"></div>
+<div class="wishlist-sidebar" id="wishlistSidebar">
+    <div class="wishlist-header">
+        <div class="wishlist-header-title">
+            <i data-lucide="heart" class="text-accent"></i>
+            <h3>My Wishlist (<span id="wishlistCountLabel">0</span>)</h3>
+        </div>
+        <button class="close-btn" onclick="wishlist.togglePanel()">&times;</button>
+    </div>
+    <div class="wishlist-items-container" id="wishlistItemsContainer">
+        <!-- Dynamic wishlist cards -->
+    </div>
+</div>
+<!-- ─── PRODUCT DETAIL MODAL (QUICK VIEW) ─── -->
+<div class="modal-backdrop" id="productModal" onclick="productDetails.closeModal(event)">
+    <div class="modal-card product-modal-card">
+        <button class="modal-close" onclick="productDetails.closeModal(null)">&times;</button>
+        <div class="product-modal-grid">
+
+            <!-- Left: Image Gallery (simulated) -->
+            <div class="product-gallery">
+                <div class="main-gallery-view" id="pmImageBg">
+                    <span class="gallery-icon" id="pmImageIcon">📱</span>
+                </div>
+                <div class="gallery-thumbs">
+                    <div class="thumb active" onclick="productDetails.setThumbActive(this)"><span id="pmThumb1">📱</span></div>
+                    <div class="thumb" onclick="productDetails.setThumbActive(this)"><span id="pmThumb2">📦</span></div>
+                    <div class="thumb" onclick="productDetails.setThumbActive(this)"><span id="pmThumb3">✨</span></div>
+                </div>
+            </div>
+
+            <!-- Right: Info Panel -->
+            <div class="product-info-panel">
+                <div class="pm-header">
+                    <div class="pm-meta">
+                        <span class="pm-category-tag" id="pmCategory">Electronics</span>
+                        <span class="pm-new-badge" id="pmNewBadge" style="display:none;">New</span>
+                    </div>
+                    <h2 id="pmName">iPhone 15 Pro 256GB</h2>
+                    <div class="pm-rating">
+                        <div class="rating-badge">
+                            <span id="pmRating">4.7</span>
+                            <i data-lucide="star"></i>
+                        </div>
+                        <span class="rating-count" id="pmRatingCount">(2,100 Ratings & Reviews)</span>
+                    </div>
+                </div>
+
+                <div class="pm-price-block">
+                    <div class="pm-prices">
+                        <span class="pm-price-now" id="pmPriceNow">₹1,14,999</span>
+                        <span class="pm-price-old" id="pmPriceOld">₹1,34,999</span>
+                        <span class="pm-price-off" id="pmPriceOff">15% off</span>
+                    </div>
+                    <p class="tax-info">Inclusive of all taxes</p>
+                </div>
+
+                <!-- Tabs Description/Specs/Reviews -->
+                <div class="tabs-container">
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" onclick="productDetails.switchTab(this, 'descTab')">Description</button>
+                        <button class="tab-btn" onclick="productDetails.switchTab(this, 'specsTab')">Specifications</button>
+                        <button class="tab-btn" onclick="productDetails.switchTab(this, 'reviewsTab')">Reviews</button>
+                    </div>
+                    <div class="tab-content active" id="descTab">
+                        <p id="pmDescription">Experience the pinnacle of smartphone craftsmanship. Powered by the groundbreaking chip, titanium framing, and an ultra-advanced triple lens camera system designed to redefine mobile photography.</p>
+                        <ul class="bullet-list">
+                            <li><i data-lucide="check-circle-2"></i> 100% Genuine Branded Product</li>
+                            <li><i data-lucide="check-circle-2"></i> Free delivery & installation eligible</li>
+                            <li><i data-lucide="check-circle-2"></i> Cash on Delivery available</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="specsTab">
+                        <table class="specs-table" id="pmSpecsTable">
+                            <!-- Generated dynamically -->
+                        </table>
+                    </div>
+                    <div class="tab-content" id="reviewsTab">
+                        <div class="reviews-list" id="pmReviewsList">
+                            <!-- Mock reviews filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions footer -->
+                <div class="pm-actions">
+                    <button class="pm-add-to-cart" id="pmCartBtn" onclick="productDetails.addToCartFromModal()">
+                        <i data-lucide="shopping-cart"></i> Add to Cart
+                    </button>
+                    <button class="pm-wishlist-toggle" id="pmWishBtn" onclick="productDetails.toggleWishlistFromModal()">
+                        <i data-lucide="heart"></i> Wishlist
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ─── AUTHENTICATION MODAL (LOGIN/SIGNUP) ─── -->
+<div class="modal-backdrop" id="authModal" onclick="auth.closeModal(event)">
+    <div class="modal-card auth-modal-card">
+        <button class="modal-close" onclick="auth.hideModal()">&times;</button>
+
+        <div class="auth-tabs">
+            <button class="auth-tab-btn active" id="loginTabBtn" onclick="auth.switchMode('login')">Log In</button>
+            <button class="auth-tab-btn" id="signupTabBtn" onclick="auth.switchMode('signup')">Sign Up</button>
+        </div>
+
+        <!-- Login form -->
+        <form id="loginForm" class="auth-form" onsubmit="auth.handleLogin(event)">
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <div class="input-wrapper">
+                    <i data-lucide="mail"></i>
+                    <input type="email" id="loginEmail" placeholder="name@domain.com" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="loginPass">Password</label>
+                <div class="input-wrapper">
+                    <i data-lucide="lock"></i>
+                    <input type="password" id="loginPass" placeholder="••••••••" required>
+                </div>
+            </div>
+            <div class="form-footer-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" checked> Keep me logged in
+                </label>
+                <a href="#" onclick="app.showToast('ℹ️ Password reset instructions sent to your email!', 'info')">Forgot Password?</a>
+            </div>
+            <button type="submit" class="auth-submit-btn">Login to Account</button>
+        </form>
+
+        <!-- Signup form -->
+        <form id="signupForm" class="auth-form" style="display:none;" onsubmit="auth.handleSignup(event)">
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <div class="input-wrapper">
+                    <i data-lucide="user"></i>
+                    <input type="text" id="signupName" placeholder="John Doe" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="signupEmail">Email Address</label>
+                <div class="input-wrapper">
+                    <i data-lucide="mail"></i>
+                    <input type="email" id="signupEmail" placeholder="name@domain.com" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="signupPass">Password</label>
+                <div class="input-wrapper">
+                    <i data-lucide="lock"></i>
+                    <input type="password" id="signupPass" placeholder="At least 6 characters" minlength="6" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="signupConfirmPass">Confirm Password</label>
+                <div class="input-wrapper">
+                    <i data-lucide="lock-keyhole"></i>
+                    <input type="password" id="signupConfirmPass" placeholder="••••••••" minlength="6" required>
+                </div>
+            </div>
+            <label class="checkbox-label terms-checkbox">
+                <input type="checkbox" required> I agree to the Terms of Service & Privacy Policy
+            </label>
+            <button type="submit" class="auth-submit-btn">Register Account</button>
+        </form>
+
+        <!-- Guest checkout helper inside auth modal (shown only during checkout trigger) -->
+        <div class="guest-checkout-box" id="guestCheckoutBox" style="display:none;">
+            <div class="divider"><span>OR</span></div>
+            <button class="guest-checkout-btn" onclick="checkout.proceedAsGuest()">Proceed as Guest <i data-lucide="chevron-right"></i></button>
+        </div>
+    </div>
+</div>
+<!-- ─── CHECKOUT WIZARD MODAL ─── -->
+<div class="modal-backdrop" id="checkoutModal" onclick="checkout.closeModal(event)">
+    <div class="modal-card checkout-modal-card">
+        <button class="modal-close" onclick="checkout.hideFlow()">&times;</button>
+
+        <!-- Checkout Progress Header -->
+        <div class="checkout-steps-bar">
+            <div class="step-indicator active" id="step1Indicator">
+                <div class="step-num">1</div>
+                <span>Shipping</span>
+            </div>
+            <div class="step-line" id="stepLine1"></div>
+            <div class="step-indicator" id="step2Indicator">
+                <div class="step-num">2</div>
+                <span>Payment</span>
+            </div>
+            <div class="step-line" id="stepLine2"></div>
+            <div class="step-indicator" id="step3Indicator">
+                <div class="step-num">3</div>
+                <span>Success</span>
+            </div>
+        </div>
+
+        <div class="checkout-modal-body">
+
+            <!-- STEP 1: Shipping Form -->
+            <div class="checkout-step-pane" id="checkoutStep1">
+                <h3>Shipping & Delivery Address</h3>
+                <form id="shippingForm" onsubmit="checkout.handleShippingSubmit(event)">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="shipName">Recipient Name</label>
+                            <input type="text" id="shipName" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipPhone">Mobile Number</label>
+                            <input type="tel" id="shipPhone" placeholder="10-digit number" pattern="[0-9]{10}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shipAddress">Street Address / Flat No.</label>
+                        <input type="text" id="shipAddress" placeholder="Building, Street, Landmark details" required>
+                    </div>
+
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label for="shipCity">City</label>
+                            <input type="text" id="shipCity" placeholder="City name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipState">State</label>
+                            <input type="text" id="shipState" placeholder="State" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipPincode">Pincode</label>
+                            <input type="text" id="shipPincode" placeholder="6-digit ZIP" pattern="[0-9]{6}" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="checkout-nav-btn next-btn">Continue to Payment <i data-lucide="arrow-right"></i></button>
+                </form>
+            </div>
+
+            <!-- STEP 2: Payment Selector -->
+            <div class="checkout-step-pane" id="checkoutStep2" style="display:none;">
+                <h3>Select Payment Method</h3>
+                <form id="paymentForm" onsubmit="checkout.handlePaymentSubmit(event)">
+                    <div class="payment-options">
+
+                        <!-- Card option -->
+                        <label class="payment-card-option">
+                            <input type="radio" name="payMethod" value="card" checked onchange="checkout.togglePaymentFields('card')">
+                            <div class="pay-details">
+                                <div class="pay-title">
+                                    <i data-lucide="credit-card"></i>
+                                    <span>Credit / Debit Card</span>
+                                </div>
+                                <div class="payment-card-subform" id="cardSubform">
+                                    <div class="form-group">
+                                        <label for="cardNum">Card Number</label>
+                                        <input type="text" id="cardNum" placeholder="4532 •••• •••• 8824" pattern="[0-9]{16}" minlength="16" maxlength="16">
+                                    </div>
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="cardExpiry">Expiry Date</label>
+                                            <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cardCvv">CVV</label>
+                                            <input type="password" id="cardCvv" placeholder="•••" maxlength="3">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- UPI Option -->
+                        <label class="payment-card-option">
+                            <input type="radio" name="payMethod" value="upi" onchange="checkout.togglePaymentFields('upi')">
+                            <div class="pay-details">
+                                <div class="pay-title">
+                                    <i data-lucide="smartphone"></i>
+                                    <span>UPI (GPay / PhonePe / Paytm)</span>
+                                </div>
+                                <div class="payment-card-subform" id="upiSubform" style="display:none;">
+                                    <div class="form-group">
+                                        <label for="upiId">Enter UPI ID</label>
+                                        <input type="text" id="upiId" placeholder="username@upi">
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Cash on Delivery Option -->
+                        <label class="payment-card-option">
+                            <input type="radio" name="payMethod" value="cod" onchange="checkout.togglePaymentFields('cod')">
+                            <div class="pay-details">
+                                <div class="pay-title">
+                                    <i data-lucide="banknote"></i>
+                                    <span>Cash on Delivery (COD)</span>
+                                </div>
+                                <p class="cod-helper-text" id="codSubform" style="display:none;">Pay in cash or digital scan upon home delivery. Additional ₹15 COD handling fee applies.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="checkout-nav-actions">
+                        <button type="button" class="checkout-nav-btn back-btn" onclick="checkout.goBackToStep1()"><i data-lucide="arrow-left"></i> Address</button>
+                        <button type="submit" class="checkout-nav-btn next-btn" id="placeOrderBtn">Place Order (₹0) <i data-lucide="check"></i></button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- STEP 3: Order Success Screen -->
+            <div class="checkout-step-pane success-pane" id="checkoutStep3" style="display:none;">
+                <div class="success-icon-anim">
+                    <i data-lucide="badge-check"></i>
+                </div>
+                <h2>Woohoo! Order Placed Successfully</h2>
+                <p class="order-id-label">Order ID: <span id="confirmedOrderId" class="fw-800 text-blue">RM-4829-2810</span></p>
+                <p class="success-msg">A confirmation email has been dispatched to your mailbox. Your products are expected to arrive in <strong class="text-green">2-3 working days</strong>.</p>
+
+                <!-- Confetti overlay holder -->
+                <div class="confetti-holder" id="confettiHolder"></div>
+
+                <div class="success-actions">
+                    <button class="view-orders-btn" onclick="checkout.viewOrdersFromSuccess()">Track Order <i data-lucide="truck"></i></button>
+                    <button class="continue-shopping-btn" onclick="checkout.closeSuccessAndHome()">Continue Shopping <i data-lucide="shopping-bag"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+<!-- CONFETTI GENERATOR SYSTEM -->
+<div class="confetti-container" id="confettiGlobal"></div>
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h2>RET<span class="apostrophe">'</span>Z MART</h2>
+            <p>India's fastest growing online marketplace. Connecting millions of buyers and sellers across 12,000+ pin codes daily.</p>
+            <div class="store-buttons">
+                <div class="store-badge"><i data-lucide="play" class="store-icon"></i> <span>Get it on <strong class="db">Google Play</strong></span></div>
+                <div class="store-badge"><i data-lucide="apple" class="store-icon"></i> <span>Download on the <strong class="db">App Store</strong></span></div>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Customer Care</h4>
+            <a onclick="app.showToast('💬 Support chat started. How can we help?', 'success')">Help Center</a>
+            <a onclick="app.showToast('💳 Payment methods: Cards, UPI, Netbanking, COD.', 'info')">Payments</a>
+            <a onclick="app.showToast('🚚 All orders dispatch in 24 hours. Track in Orders.', 'info')">Shipping Policy</a>
+            <a onclick="app.showToast('🔄 7-day easy replacements and cash refunds.', 'info')">Cancellation & Returns</a>
+            <a onclick="app.showToast('❓ Loading FAQs... Contact us at support@retzmart.com', 'info')">FAQ Directory</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Company Policies</h4>
+            <a href="#policy/returns">Replacement Policy</a>
+            <a href="#policy/terms">Terms of Agreement</a>
+            <a href="#policy/privacy">Privacy Standards</a>
+            <a href="#policy/grievance">Grievance Officer Details</a>
+            <a href="#policy/careers">Work With Us</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Connect With Us</h4>
+            <a href="https://twitter.com" target="_blank" rel="noopener"><i data-lucide="twitter" class="footer-social-icon"></i> Twitter / X</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener"><i data-lucide="facebook" class="footer-social-icon"></i> Facebook</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener"><i data-lucide="instagram" class="footer-social-icon"></i> Instagram</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener"><i data-lucide="youtube" class="footer-social-icon"></i> YouTube channel</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 RET'Z MART E-Commerce Private Limited. All rights reserved. | Made with 💖 in India</p>
+    </div>
+</footer>
+<!-- Application Controller Scripts -->
+<script src="app.js"></script>
+</body>
+</html>
